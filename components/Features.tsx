@@ -148,8 +148,6 @@ function GalaxyField() {
 
 // ---------- FEATURE CARD (Sweep مورب + ذوزنقه‌ای) ----------
 function FeatureCard({ item, index }: any) {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 60 }}
@@ -159,16 +157,17 @@ function FeatureCard({ item, index }: any) {
       whileHover={{ y: -8 }}
       className="group relative h-full p-8 md:p-10 rounded-3xl overflow-hidden cursor-pointer border border-white/10 bg-zinc-950/80 backdrop-blur-xl hover:border-white/20"
     >
-      {/* Sweep Border مورب (ذوزنقه‌ای) */}
+      {/* Sweep Border مورب (تغییر یافته به گرادیانت آبی امپرسیو) */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none overflow-hidden">
         <div 
-          className="absolute -inset-1 bg-gradient-to-br from-transparent via-[#a855f7] via-50% to-transparent -skew-x-[25deg] scale-x-0 group-hover:scale-x-150 transition-transform duration-700 origin-left"
+          className="absolute -inset-1 bg-gradient-to-br from-transparent via-[#44d1fe] via-50% to-transparent -skew-x-[25deg] scale-x-0 group-hover:scale-x-150 transition-transform duration-700 origin-left"
           style={{ filter: "blur(10px)" }}
         />
       </div>
 
       <div className="relative z-10 flex flex-col h-full">
-        <div className="text-[#44d1fe] mb-8 text-4xl transition-all duration-500 group-hover:scale-110 group-hover:text-[#c084fc]">
+        {/* هاور آیکون اکنون به رنگ آبی روشنِ کریستالی تغییر می‌کند */}
+        <div className="text-[#44d1fe] mb-8 text-4xl transition-all duration-500 group-hover:scale-110 group-hover:text-[#9fe5ff]">
           {item.i}
         </div>
 
@@ -180,7 +179,8 @@ function FeatureCard({ item, index }: any) {
           {item.d}
         </p>
 
-        <div className="mt-8 h-px w-12 bg-white/20 group-hover:bg-[#a855f7] transition-all duration-500" />
+        {/* خط پایانی کارت‌ها اکنون هارمونی کاملا آبی دارد */}
+        <div className="mt-8 h-px w-12 bg-white/20 group-hover:bg-[#44d1fe] transition-all duration-500" />
       </div>
 
       {/* Extra Shine */}
@@ -199,8 +199,9 @@ export default function Features() {
     <section ref={container} className="relative min-h-screen overflow-hidden bg-black text-white px-6 py-32 md:py-40 flex flex-col justify-center">
       <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
         <GalaxyField />
+        {/* لایه شیشه‌ای پس‌زمینه اصلاح شد به طیف نچرال آبی نئون */}
         <div className="absolute w-[160%] h-[520px] rotate-[6deg] -left-[30%] bottom-[12%] pointer-events-none z-10"
-             style={{ background: "linear-gradient(135deg, rgba(68, 209, 254, 0.025), rgba(168, 85, 247, 0.008))", backdropFilter: "blur(50px)" }} />
+             style={{ background: "linear-gradient(135deg, rgba(68, 209, 254, 0.025), rgba(59, 130, 246, 0.008))", backdropFilter: "blur(50px)" }} />
       </motion.div>
 
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(0,0,0,0.92)_100%)] pointer-events-none z-20" />
@@ -231,10 +232,10 @@ export default function Features() {
             boxShadow: "0 40px 80px -20px rgba(0,0,0,0.85)",
           }}
         >
-          {/* Sweep Border for Hero Card */}
+          {/* Sweep Border برای کارت هیرو بزرگ (تغییر یافته به تم آبی لوکس و مدرن) */}
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none overflow-hidden">
             <div 
-              className="absolute -inset-2 bg-gradient-to-r from-transparent via-[#a855f7] to-transparent -skew-x-12 scale-x-0 group-hover:scale-x-[2] transition-transform duration-[1500ms] ease-in-out"
+              className="absolute -inset-2 bg-gradient-to-r from-transparent via-[#44d1fe] to-transparent -skew-x-12 scale-x-0 group-hover:scale-x-[2] transition-transform duration-[1500ms] ease-in-out"
               style={{ filter: "blur(14px)" }}
             />
           </div>
