@@ -10,7 +10,7 @@ The project is designed with a production-first mindset, focusing on performance
 
 ## Live Demo
 
-https://YOUR-DEPLOYMENT-LINK.vercel.app
+[https://YOUR-DEPLOYMENT-LINK.vercel.app](https://nexora-main-6b2w.onrender.com/)
 
 ---
 
