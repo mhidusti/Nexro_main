@@ -200,7 +200,7 @@ Frontend is fully decoupled and communicates through REST APIs.
 
 ```bash id="c1"
 git clone https://github.com/mhidusti/Nexora_FrontEnd.git
-cd Nexora_FrontEnd
+
 ```
 
 ### Install dependencies
