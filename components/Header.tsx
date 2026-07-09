@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [active, setActive] = useState("market");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 30);
@@ -15,12 +16,13 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-const menuItems = [
-  { name: "Market", href: "/market", id: "market", live: true },
-  { name: "Dashboard", href: "/dashboard", id: "dashboard" },
-  { name: "Swap", href: "/swap", id: "swap" },
-  { name: "Docs", href: "/docs", id: "docs" },
-];
+  const menuItems = [
+    { name: "Market", href: "/market", id: "market", live: true },
+    { name: "Dashboard", href: "/dashboard", id: "dashboard" },
+    { name: "Swap", href: "/swap", id: "swap" },
+    { name: "Docs", href: "/docs", id: "docs" },
+  ];
+
   return (
     <motion.header
       initial={{ y: -40, opacity: 0 }}
@@ -28,7 +30,6 @@ const menuItems = [
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className="fixed top-0 left-0 w-full z-[100] flex justify-center px-4 md:px-16 py-5"
     >
-      {/* Container */}
       <div
         className={`w-full max-w-7xl flex items-center justify-between px-6 py-3 rounded-full relative overflow-hidden transition-all duration-500 ${
           scrolled
@@ -49,68 +50,62 @@ const menuItems = [
         />
 
         {/* LOGO */}
-   <div className="flex items-center gap-3 z-10">
-  <Link href="/" className="flex items-center gap-3">
-    <div className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)] animate-pulse" />
-
-    <span className="text-white tracking-[10px] text-sm font-light cursor-pointer">
-      NEXORA
-    </span>
-  </Link>
-</div>
+        <div className="flex items-center gap-3 z-10">
+          <Link href="/" className="flex items-center gap-3">
+            <div className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)] animate-pulse" />
+            <span className="text-white tracking-[10px] text-sm font-light cursor-pointer">
+              NEXORA
+            </span>
+          </Link>
+        </div>
 
         {/* NAV */}
         <nav className="hidden md:flex items-center gap-1 z-10">
-          {menuItems.map((item, index) => (
-            <motion.a
-              key={item.id}
-              href={item.href}
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-              onClick={() => setActive(item.id)}
-              className={`relative px-4 py-2 text-sm rounded-full transition-all ${
-                active === item.id
-                  ? "text-cyan-300"
-                  : "text-cyan-100/60 hover:text-white"
-              }`}
-              whileHover={{ scale: 1.05 }}
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                {item.name}
+          {menuItems.map((item, index) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+                className={`relative px-4 py-2 text-sm rounded-full transition-all block ${
+                  isActive ? "text-cyan-300" : "text-cyan-100/60 hover:text-white"
+                }`}
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  {item.name}
+                  {item.live && (
+                    <span className="text-[10px] px-2 py-[2px] rounded-full bg-green-500/20 text-green-300">
+                      LIVE
+                    </span>
+                  )}
+                </span>
 
-                {item.live && (
-                  <span className="text-[10px] px-2 py-[2px] rounded-full bg-green-500/20 text-green-300">
-                    LIVE
-                  </span>
-                )}
-              </span>
-
-              <AnimatePresence>
-                {hoveredIndex === index && (
-                  <motion.div
-                    layoutId="hover"
-                    className="absolute inset-0 rounded-full bg-cyan-500/10 border border-cyan-400/20"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                  />
-                )}
-              </AnimatePresence>
-            </motion.a>
-          ))}
+                <AnimatePresence>
+                  {(hoveredIndex === index || isActive) && (
+                    <motion.div
+                      layoutId="navHoverGlow"
+                      className="absolute inset-0 rounded-full bg-cyan-500/10 border border-cyan-400/20"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                    />
+                  )}
+                </AnimatePresence>
+              </Link>
+            );
+          })}
         </nav>
 
         {/* ACTIONS */}
         <div className="flex items-center gap-3 z-10">
-          {/* LOGIN */}
           <Link
             href="/auth"
             className="px-4 py-2 text-sm text-white/70 hover:text-white transition"
           >
             Login
           </Link>
-
-          {/* CONNECT WALLET */}
           <Link
             href="/auth"
             className="px-5 py-2 rounded-full bg-cyan-500/10 border border-cyan-400/20 text-cyan-200 text-sm hover:bg-cyan-500/20 hover:scale-[1.03] transition"
