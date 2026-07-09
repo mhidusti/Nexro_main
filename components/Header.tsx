@@ -15,13 +15,12 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const menuItems = [
-    { name: "Market", href: "#market", id: "market", live: true },
-    { name: "Dashboard", href: "/dashboard", id: "dashboard" },
-    { name: "Swap", href: "/swap", id: "swap" },
-    { name: "Docs", href: "#docs", id: "docs" },
-  ];
-
+const menuItems = [
+  { name: "Market", href: "/market", id: "market", live: true },
+  { name: "Dashboard", href: "/dashboard", id: "dashboard" },
+  { name: "Swap", href: "/swap", id: "swap" },
+  { name: "Docs", href: "/docs", id: "docs" },
+];
   return (
     <motion.header
       initial={{ y: -40, opacity: 0 }}
