@@ -19,7 +19,7 @@ export default function Header() {
   const menuItems = [
     { name: "Market", href: "/market", id: "market", live: true },
     { name: "Dashboard", href: "/dashboard", id: "dashboard" },
-    { name: "Swap", href: "/swap", id: "swap" },
+    { name: "Swap", href: "/dashboard/swap", id: "swap" }, // آدرس به ساب‌فولدر داشبورد متصل شد
     { name: "Docs", href: "/docs", id: "docs" },
   ];
 
