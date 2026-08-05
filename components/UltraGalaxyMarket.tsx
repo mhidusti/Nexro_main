@@ -76,8 +76,8 @@ export default function UltraGalaxyMarket() {
 
     <div className="
       min-h-screen w-full
-      bg-[#07090f]
-      text-white
+      bg-[var(--bg-secondary)]
+      text-[var(--text-primary)]
       px-6 py-12
       relative overflow-hidden
     ">
@@ -108,7 +108,7 @@ export default function UltraGalaxyMarket() {
 
 
         <p className="
-          text-white/40
+          text-[var(--text-primary)]/40
           text-sm
           mt-3
         ">
@@ -121,12 +121,12 @@ export default function UltraGalaxyMarket() {
         ">
 
           <div className="
-            bg-white/[0.04]
-            border border-white/10
+            bg-[var(--card-bg)]
+            border border-[var(--card-border)]
             px-4 py-3
             rounded-xl
           ">
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-[var(--text-primary)]/40">
               Market Cap
             </p>
             <p className="text-sm">
@@ -136,12 +136,12 @@ export default function UltraGalaxyMarket() {
 
 
           <div className="
-            bg-white/[0.04]
-            border border-white/10
+            bg-[var(--card-bg)]
+            border border-[var(--card-border)]
             px-4 py-3
             rounded-xl
           ">
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-[var(--text-primary)]/40">
               BTC Dominance
             </p>
             <p className="text-sm">
@@ -159,8 +159,8 @@ export default function UltraGalaxyMarket() {
 
       <div className="
         relative
-        bg-white/[0.03]
-        border border-white/10
+        bg-[var(--card-bg)]
+        border border-[var(--card-border)]
         rounded-2xl
         overflow-hidden
       ">
@@ -172,8 +172,8 @@ export default function UltraGalaxyMarket() {
           grid grid-cols-6
           px-6 py-4
           text-xs
-          text-white/40
-          border-b border-white/10
+          text-[var(--text-primary)]/40
+          border-b border-[var(--card-border)]
         ">
 
           <span>Asset</span>
@@ -213,8 +213,8 @@ export default function UltraGalaxyMarket() {
                 items-center
                 px-6 py-5
                 border-b
-                border-white/5
-                hover:bg-white/[0.04]
+                border-[var(--border-muted)]
+                hover:bg-[var(--card-bg)]
                 transition
               "
 
@@ -248,7 +248,7 @@ export default function UltraGalaxyMarket() {
 
                   <p className="
                     text-xs
-                    text-white/40
+                    text-[var(--text-primary)]/40
                   ">
                     {coin.symbol}
                   </p>
@@ -279,7 +279,7 @@ export default function UltraGalaxyMarket() {
                   ?
                   "text-green-400"
                   :
-                  "text-white/40"
+                  "text-[var(--text-primary)]/40"
                 }
               `}>
                 {coin.change}
@@ -323,7 +323,7 @@ export default function UltraGalaxyMarket() {
 
               <div className="
                 text-sm
-                text-white/60
+                text-[var(--text-primary)]/60
               ">
                 {coin.volume}
               </div>

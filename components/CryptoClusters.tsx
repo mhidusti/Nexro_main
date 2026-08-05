@@ -42,7 +42,7 @@ export default function CryptoClusters() {
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#05070d]">
+    <div className="absolute inset-0 overflow-hidden bg-[var(--surface-input)]">
 
       {particles.map((p) => (
         <motion.img

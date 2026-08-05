@@ -21,7 +21,7 @@ export default function AuthScene({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-black flex items-center justify-center">
+    <div className="relative min-h-screen overflow-hidden bg-[var(--hero-bg)] flex items-center justify-center">
 
       {/* 🌌 background glow layers */}
       <motion.div

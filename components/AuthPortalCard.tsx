@@ -31,7 +31,7 @@ export default function AuthPortalCard({ children }: { children: React.ReactNode
       <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 blur-3xl scale-110" />
 
       {/* glass portal */}
-      <div className="relative p-6 rounded-2xl border border-cyan-400/20 bg-white/[0.03] backdrop-blur-3xl shadow-[0_0_120px_rgba(0,200,255,0.15)]">
+      <div className="relative p-6 rounded-2xl border border-cyan-400/20 bg-[var(--card-bg)] backdrop-blur-3xl shadow-[0_0_120px_rgba(0,200,255,0.15)]">
         {children}
       </div>
     </motion.div>

@@ -2,9 +2,176 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body {
-  margin: 0;
-  padding: 0;
-  background: black;
-  color: white;
+@layer base {
+  /* =========================================================
+     LIGHT THEME (Apple / Linear / Stripe Inspired)
+     ========================================================= */
+:root {
+
+  --card-bg-solid: #C7EEFF;
+  --bg-panel: rgba(186,230,253,0.95);
+
+  --bg-main: #DFF6FF;
+  --bg-secondary: #BDE9FF;
+  --bg-elevated: #7DD3FC;
+  --bg-panel: rgba(186, 230, 253, 0.95);
+  --bg-panel-solid: #CFF2FF;
+
+  --dashboard-bg: #E0F2FE;
+
+--card-bg: rgba(56, 189, 248, 0.18);
+--surface-glass: rgba(56, 189, 248, 0.12);
+--surface-glass-hover: rgba(14, 165, 233, 0.18);
+
+--nav-glass: rgba(103, 207, 255, 0.35);
+
+--surface-overlay: rgba(3, 105, 161, 0.35);
+  --card-bg-solid: #C7EEFF;
+  --card-border: rgba(145, 220, 255, 0.699);
+
+  --border-muted: rgba(114, 211, 255, 0.904);
+  --border-subtle: rgba(25, 154, 209, 0.904);
+  --divider: rgb(110, 209, 255);
+
+
+/* TEXT */
+--text-primary: #083B66;
+--text-body: #0C4A6E;
+--text-secondary: #075985;
+--text-label: #0369A1;
+--text-muted: #0284C7;
+--text-faint: rgba(8, 59, 102, 0.45);
+
+
+/* HERO */
+--hero-bg: #DFF6FF;
+--hero-bg-from: #CFF2FF;
+--hero-bg-via: #BDE9FF;
+--hero-bg-to: #E0F2FE;
+
+--footer-bg: #CFF2FF;
+--section-bg: #D8F3FF;
+--auth-bg: #C7EEFF;
+
+
+/* PHONE */
+--phone-bg: #E0F7FF;
+--phone-notch: #8DD8FF;
+
+--btn-primary-text: #083B66;
+  /* NAV */
+  --nav-bg: rgba(224, 242, 254, 0.85);
+  --nav-border: rgba(125, 211, 252, 0.7);
+  --nav-glass: rgba(103, 207, 255, 0.966);
+
+
+--surface-glass: rgba(186, 230, 253, 0.35);
+--surface-glass-hover: rgba(125, 211, 252, 0.45);
+
+--surface-overlay: rgba(14, 165, 233, 0.25);
+
+--table-row-hover: rgba(125, 211, 252, 0.25);
+  --surface-floating: rgba(224, 242, 254, 0.9);
+
+
+  /* SIDEBAR */
+  --sidebar-bg: rgba(219, 243, 255, 0.95);
+  --sidebar-border: #BAE6FD;
+
+
+  /* INPUT */
+  --input-bg: #E0F2FE;
+  --input-border: #7DD3FC;
+
+
+  /* TABLE */
+  --table-header: rgba(134, 217, 255, 0.904);
+  --table-row-hover: rgba(20, 174, 240, 0.76);
+
+
+
+  /* ACCENT */
+  --accent-cyan: #0EA5E9;
+
+
+  /* OVERLAY */
+  --overlay-scrim: rgba(49, 183, 255, 0.767);
+  --vignette: rgba(186, 230, 253, 0.85);
+
+
+
+  --btn-primary-text: #54bbff;
+}
+  /* =========================================================
+     DARK THEME (Original Nexora Design - 100% Unchanged)
+     ========================================================= */
+  .dark {
+    --bg-main: #020a10;
+    --bg-secondary: #09131d;
+    --bg-elevated: #030712;
+    --bg-panel: rgba(2, 10, 16, 0.4);
+    --bg-panel-solid: #020a10;
+    --dashboard-bg: #030712;
+    --card-bg: rgba(255, 255, 255, 0.02);
+    --card-bg-solid: rgba(15, 23, 42, 0.6);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --border-muted: rgba(255, 255, 255, 0.05);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --divider: rgba(255, 255, 255, 0.05);
+  --card-bg-solid: rgba(15,23,42,0.6);
+  --bg-panel: rgba(2,10,16,0.4);
+    --text-primary: #ffffff;
+    --text-body: #e2e8f0;
+    --text-secondary: rgba(207, 250, 254, 0.6);
+    --text-label: #94a3b8;
+    --text-muted: #64748b;
+    --text-faint: rgba(255, 255, 255, 0.4);
+
+    --nav-bg: rgba(2, 10, 16, 0.8);
+    --nav-border: rgba(34, 211, 238, 0.2);
+    --nav-glass: rgba(255, 255, 255, 0.03);
+
+    --surface-glass: rgba(255, 255, 255, 0.05);
+    --surface-glass-hover: rgba(255, 255, 255, 0.1);
+    --surface-input: #05070d;
+    --surface-elevated: rgba(2, 6, 23, 0.6);
+    --surface-overlay: rgba(0, 0, 0, 0.8);
+    --surface-floating: rgba(15, 23, 42, 0.8);
+
+    --sidebar-bg: rgba(2, 6, 23, 0.2);
+    --sidebar-border: #0f172a;
+
+    --input-bg: #05070d;
+    --input-border: rgba(255, 255, 255, 0.1);
+
+    --table-header: rgba(255, 255, 255, 0.01);
+    --table-row-hover: rgba(255, 255, 255, 0.01);
+
+    --hero-bg: #000204;
+    --hero-bg-from: #010406;
+    --hero-bg-via: #030d14;
+    --hero-bg-to: #000204;
+    --footer-bg: #000204;
+    --section-bg: #050505;
+    --auth-bg: #05070d;
+
+    --accent-cyan: #22d3ee;
+    --overlay-scrim: rgba(0, 0, 0, 0.8);
+    --vignette: rgba(0, 2, 4, 0.9);
+    --phone-bg: #05090d;
+    --phone-notch: #000000;
+    --btn-primary-text: #000000;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+  }
+}
+
+@layer utilities {
+  .theme-transition {
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
+  }
 }

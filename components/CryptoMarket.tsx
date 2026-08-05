@@ -27,11 +27,11 @@ export default function CryptoMarket() {
   const [selected, setSelected] = useState(0);
 
   return (
-    <div className="w-full bg-white/[0.03] border border-cyan-400/10 rounded-2xl p-4 backdrop-blur-xl">
+    <div className="w-full bg-[var(--card-bg)] border border-cyan-400/10 rounded-2xl p-4 backdrop-blur-xl">
 
       {/* header */}
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-white text-sm tracking-widest">MARKET</h2>
+        <h2 className="text-[var(--text-primary)] text-sm tracking-widest">MARKET</h2>
         <span className="text-cyan-300 text-xs">Live Prices</span>
       </div>
 
@@ -46,18 +46,18 @@ export default function CryptoMarket() {
               ${
                 selected === i
                   ? "bg-cyan-500/10 border-cyan-400/30"
-                  : "bg-white/[0.02] border-white/5"
+                  : "bg-[var(--card-bg)] border-[var(--border-muted)]"
               }`}
           >
             <div className="flex items-center justify-between">
 
               <div>
-                <div className="text-white text-sm">{coin.name}</div>
-                <div className="text-white/40 text-xs">{coin.symbol}</div>
+                <div className="text-[var(--text-primary)] text-sm">{coin.name}</div>
+                <div className="text-[var(--text-primary)]/40 text-xs">{coin.symbol}</div>
               </div>
 
               <div className="text-right">
-                <div className="text-white text-sm">${coin.price}</div>
+                <div className="text-[var(--text-primary)] text-sm">${coin.price}</div>
                 <div
                   className={`text-xs ${
                     coin.change.startsWith("+")

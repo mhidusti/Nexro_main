@@ -47,9 +47,9 @@ export default function RainEffect() {
   };
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-black z-0">
+    <div className="absolute inset-0 overflow-hidden bg-[var(--hero-bg)] z-0">
       {/* Background Dark Layer */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black via-black/60 to-black z-0" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[var(--hero-bg)] via-[var(--overlay-scrim)] to-[var(--hero-bg)] z-0" />
 
       {/* Rain Drops */}
       {drops.map((drop) => (
@@ -93,7 +93,7 @@ export default function RainEffect() {
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, delay: 0.3 }}
-          className="font-mono text-xs tracking-[8px] text-zinc-400 mb-6 uppercase font-bold"
+          className="font-mono text-xs tracking-[8px] text-[var(--text-secondary)] mb-6 uppercase font-bold"
         >
           ENTERING THE NEXT DIMENSION
         </motion.div>
@@ -164,7 +164,7 @@ export default function RainEffect() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 2.4 }}
-          className="mt-8 text-zinc-500 text-sm tracking-widest font-mono"
+          className="mt-8 text-[var(--text-muted)] text-sm tracking-widest font-mono"
         >
           AWAKEN YOUR MIND • 2077
         </motion.p>

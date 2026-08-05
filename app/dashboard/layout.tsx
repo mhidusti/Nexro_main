@@ -46,7 +46,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             return (
               <Link key={item.path} href={item.path!}>
                 <span className={`relative flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium transition-all duration-300 group ${
-                  isActive ? "text-cyan-400 font-bold" : "text-slate-500 hover:text-slate-200"
+                  isActive ? "text-cyan-400 font-bold" : "text-[var(--text-muted)] hover:text-[var(--text-body)]"
                 }`}>
                   {/* انیمیشن اوربیتال بک‌گراند آیتم اکتیو */}
                   {isActive && (
@@ -58,7 +58,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                   )}
                   
                   {/* آیکون‌های متنی به سبک ترمینال بلومبرگ/بایننس */}
-                  <span className={`text-sm relative z-10 transition-transform duration-300 group-hover:scale-110 ${isActive ? "text-cyan-400" : "text-slate-400"}`}>
+                  <span className={`text-sm relative z-10 transition-transform duration-300 group-hover:scale-110 ${isActive ? "text-cyan-400" : "text-[var(--text-secondary)]"}`}>
                     {item.icon}
                   </span>
                   <span className="relative z-10 tracking-wide">{item.title}</span>
@@ -70,8 +70,8 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       </div>
 
       {/* بخش خروج پایینی سایدبار */}
-      <div className="border-t border-slate-900 pt-4">
-        <button className="w-full flex items-center gap-3 px-3 py-2 text-xs text-slate-600 hover:text-red-400 transition-colors rounded-lg hover:bg-red-950/10">
+      <div className="border-t border-[var(--sidebar-border)] pt-4">
+        <button className="w-full flex items-center gap-3 px-3 py-2 text-xs text-[var(--text-muted)] hover:text-red-400 transition-colors rounded-lg hover:bg-red-950/10">
           <span className="text-sm">🚪</span>
           <span>Logout</span>
         </button>
@@ -80,7 +80,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   );
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-100 flex relative overflow-hidden font-mono antialiased selection:bg-cyan-500/20 selection:text-cyan-300">
+    <div className="min-h-screen bg-[var(--dashboard-bg)] text-[var(--text-body)] flex relative overflow-hidden font-mono antialiased selection:bg-cyan-500/20 selection:text-cyan-300 theme-transition">
       
       {/* 🌌 دکوراسیون ستاره‌ای و کهکشانی پس‌زمینه (Ultra Galaxy CryptoDust) */}
       <div className="absolute top-[5%] left-[15%] w-[500px] h-[500px] bg-cyan-500/[0.02] blur-[150px] rounded-full pointer-events-none animate-pulse" style={{ animationDuration: '8s' }} />
@@ -90,20 +90,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div className="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:24px_24px]" />
       
       {/* المان‌های دست‌ساز ✦ برای حس عمیق کهکشانی */}
-      <div className="absolute top-[12%] right-[25%] text-slate-800 text-[10px] select-none pointer-events-none animate-pulse">✦</div>
-      <div className="absolute bottom-[30%] left-[20%] text-slate-700 text-xs select-none pointer-events-none">✧</div>
-      <div className="absolute top-[45%] left-[8%] text-slate-800 text-sm select-none pointer-events-none">✦</div>
+      <div className="absolute top-[12%] right-[25%] text-[var(--text-muted)] text-[10px] select-none pointer-events-none animate-pulse">✦</div>
+      <div className="absolute bottom-[30%] left-[20%] text-[var(--text-muted)] text-xs select-none pointer-events-none">✧</div>
+      <div className="absolute top-[45%] left-[8%] text-[var(--text-muted)] text-sm select-none pointer-events-none">✦</div>
 
       {/* دکمه ناوبری موبایل در بالاترین سطح تفکیک */}
       <button
         onClick={() => setIsMobileOpen(true)}
-        className="lg:hidden fixed bottom-6 right-6 p-3 rounded-full bg-slate-900/80 border border-slate-800 text-cyan-400 text-sm hover:bg-slate-800 z-50 backdrop-blur-md shadow-xl"
+        className="lg:hidden fixed bottom-6 right-6 p-3 rounded-full bg-[var(--surface-floating)] border border-[var(--card-border)] text-cyan-400 text-sm hover:bg-[var(--surface-glass-hover)] z-50 backdrop-blur-md shadow-xl"
       >
         ☰
       </button>
 
       {/* ۱. سایدبار شیشه‌ایِ فوق‌العاده باریک کریستالی (Sidebar) */}
-      <aside className="hidden lg:block w-56 border-r border-slate-900 bg-slate-950/20 h-[calc(100vh-5rem)] sticky top-20 z-30 backdrop-blur-xl">
+      <aside className="hidden lg:block w-56 border-r border-[var(--sidebar-border)] bg-[var(--sidebar-bg)] h-[calc(100vh-5rem)] sticky top-20 z-30 backdrop-blur-xl">
         <SidebarContent />
       </aside>
 
@@ -124,18 +124,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileOpen(false)}
-              className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40 lg:hidden"
+              className="fixed inset-0 bg-[var(--hero-bg)]/80 backdrop-blur-sm z-40 lg:hidden"
             />
             <motion.div
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 220 }}
-              className="fixed inset-y-0 left-0 w-56 bg-[#030712] border-r border-slate-900 z-50 lg:hidden shadow-2xl"
+              className="fixed inset-y-0 left-0 w-56 bg-[var(--dashboard-bg)] border-r border-[var(--sidebar-border)] z-50 lg:hidden shadow-2xl"
             >
               <button
                 onClick={() => setIsMobileOpen(false)}
-                className="absolute top-5 right-4 p-1.5 text-slate-500 hover:text-slate-200 text-xs font-mono"
+                className="absolute top-5 right-4 p-1.5 text-[var(--text-muted)] hover:text-[var(--text-body)] text-xs font-mono"
               >
                 [X]
               </button>

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 export default function AuthBackground() {
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#02040a]">
+    <div className="absolute inset-0 overflow-hidden bg-[var(--auth-bg)]">
       
       {/* radial glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(0,200,255,0.15),transparent_40%),radial-gradient(circle_at_80%_70%,rgba(0,120,255,0.12),transparent_45%)]" />

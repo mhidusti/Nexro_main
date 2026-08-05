@@ -47,7 +47,7 @@ export default function FloatingCryptoBackground() {
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#05070d] pointer-events-none">
+    <div className="absolute inset-0 overflow-hidden bg-[var(--surface-input)] pointer-events-none">
 
       {/* glow */}
       <div className="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_center,rgba(0,180,255,0.08),transparent_60%)]" />

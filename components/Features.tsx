@@ -47,16 +47,16 @@ function CryptoChart() {
   }, []);
 
   return (
-    <div className="w-full md:w-80 bg-black/60 border border-white/10 p-6 rounded-3xl backdrop-blur-2xl relative overflow-hidden group hover:border-[#44d1fe]/30 transition-all duration-500">
+    <div className="w-full md:w-80 bg-[var(--hero-bg)]/60 border border-[var(--card-border)] p-6 rounded-3xl backdrop-blur-2xl relative overflow-hidden group hover:border-[#44d1fe]/30 transition-all duration-500">
       <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
       
       <div className="flex justify-between items-start mb-5">
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="text-xs font-mono text-zinc-400 tracking-[0.125em]">BTC / USDT</span>
+            <span className="text-xs font-mono text-[var(--text-secondary)] tracking-[0.125em]">BTC / USDT</span>
           </div>
-          <h4 className="text-2xl font-mono font-semibold text-white mt-1 tracking-tight">
+          <h4 className="text-2xl font-mono font-semibold text-[var(--text-primary)] mt-1 tracking-tight">
             ${btcPrice.toLocaleString("en-US", { minimumFractionDigits: 2 })}
           </h4>
         </div>
@@ -106,10 +106,10 @@ function GalaxyField() {
     setStars(generated);
   }, []);
 
-  if (stars.length === 0) return <div className="absolute inset-0 bg-black" />;
+  if (stars.length === 0) return <div className="absolute inset-0 bg-[var(--hero-bg)]" />;
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none bg-black">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none bg-[var(--hero-bg)]">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] max-w-[1100px] h-[60vw] rounded-full opacity-25 blur-[120px] mix-blend-screen"
            style={{ background: "radial-gradient(circle, #22d3ee 20%, #3b82f6 50%, transparent 80%)" }} />
 
@@ -155,7 +155,7 @@ function FeatureCard({ item, index }: any) {
       viewport={{ once: true }}
       transition={{ duration: 0.9, ease: UNIFIED_EASE, delay: index * 0.1 }}
       whileHover={{ y: -8 }}
-      className="group relative h-full p-8 md:p-10 rounded-3xl overflow-hidden cursor-pointer border border-white/10 bg-zinc-950/80 backdrop-blur-xl hover:border-white/20"
+      className="group relative h-full p-8 md:p-10 rounded-3xl overflow-hidden cursor-pointer border border-[var(--card-border)] bg-[var(--card-bg-solid)] backdrop-blur-xl hover:border-[var(--card-border)]"
     >
       {/* Sweep Border مورب (تغییر یافته به گرادیانت آبی امپرسیو) */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none overflow-hidden">
@@ -171,16 +171,16 @@ function FeatureCard({ item, index }: any) {
           {item.i}
         </div>
 
-        <h3 className="text-2xl font-light tracking-tight text-white mb-4 group-hover:text-[#e0e7ff] transition-colors">
+        <h3 className="text-2xl font-light tracking-tight text-[var(--text-primary)] mb-4 group-hover:text-[#e0e7ff] transition-colors">
           {item.t}
         </h3>
 
-        <p className="text-zinc-400 text-[15px] leading-relaxed font-light flex-grow">
+        <p className="text-[var(--text-secondary)] text-[15px] leading-relaxed font-light flex-grow">
           {item.d}
         </p>
 
         {/* خط پایانی کارت‌ها اکنون هارمونی کاملا آبی دارد */}
-        <div className="mt-8 h-px w-12 bg-white/20 group-hover:bg-[#44d1fe] transition-all duration-500" />
+        <div className="mt-8 h-px w-12 bg-[var(--surface-glass-hover)] group-hover:bg-[#44d1fe] transition-all duration-500" />
       </div>
 
       {/* Extra Shine */}
@@ -196,7 +196,7 @@ export default function Features() {
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "-12%"]);
 
   return (
-    <section ref={container} className="relative min-h-screen overflow-hidden bg-black text-white px-6 py-32 md:py-40 flex flex-col justify-center">
+    <section ref={container} className="relative min-h-screen overflow-hidden bg-[var(--hero-bg)] text-[var(--text-primary)] px-6 py-32 md:py-40 flex flex-col justify-center theme-transition">
       <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
         <GalaxyField />
         {/* لایه شیشه‌ای پس‌زمینه اصلاح شد به طیف نچرال آبی نئون */}
@@ -204,11 +204,10 @@ export default function Features() {
              style={{ background: "linear-gradient(135deg, rgba(68, 209, 254, 0.025), rgba(59, 130, 246, 0.008))", backdropFilter: "blur(50px)" }} />
       </motion.div>
 
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(0,0,0,0.92)_100%)] pointer-events-none z-20" />
-
+<div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,rgba(125,211,252,0.15)_100%)] pointer-events-none z-20" />
       {/* Header */}
       <div className="text-center mb-20 md:mb-28 relative z-30">
-        <span className="font-mono text-[10px] tracking-[0.4em] text-zinc-500 uppercase">NEURAL_CORE_v2.1</span>
+        <span className="font-mono text-[10px] tracking-[0.4em] text-[var(--text-muted)] uppercase">NEURAL_CORE_v2.1</span>
         <h2 className="text-5xl md:text-6xl font-light tracking-[-0.03em] mt-4 bg-gradient-to-b from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
           Neural Capabilities
         </h2>
@@ -226,11 +225,11 @@ export default function Features() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: UNIFIED_EASE, delay: 0.3 }}
-          className="md:col-span-3 mt-6 p-10 md:p-16 rounded-3xl border border-white/5 backdrop-blur-3xl flex flex-col md:flex-row gap-12 md:gap-16 items-center justify-between relative overflow-hidden group"
-          style={{
-            background: "linear-gradient(145deg, rgba(15,15,20,0.9) 0%, rgba(3,3,5,0.98) 100%)",
-            boxShadow: "0 40px 80px -20px rgba(0,0,0,0.85)",
-          }}
+          className="md:col-span-3 mt-6 p-10 md:p-16 rounded-3xl border border-[var(--border-muted)] backdrop-blur-3xl flex flex-col md:flex-row gap-12 md:gap-16 items-center justify-between relative overflow-hidden group"
+style={{
+  background: "linear-gradient(145deg, var(--card-bg-solid), var(--bg-panel))",
+  boxShadow: "0 40px 80px -20px rgba(14,165,233,0.18)",
+}}
         >
           {/* Sweep Border برای کارت هیرو بزرگ (تغییر یافته به تم آبی لوکس و مدرن) */}
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none overflow-hidden">
@@ -245,7 +244,7 @@ export default function Features() {
               SYSTEM_CORE_V2.0.26
             </span>
             <h3 className="text-3xl md:text-4xl font-light tracking-tight mb-6">Neural Network Symbiosis</h3>
-            <p className="text-zinc-400 text-[15.2px] leading-relaxed">
+            <p className="text-[var(--text-secondary)] text-[15.2px] leading-relaxed">
               Direct integration with proprietary large-scale models. Our symbiotic engine continuously adapts to your cognitive architecture, enabling deep structural transformation through real-time reinforcement.
             </p>
           </div>

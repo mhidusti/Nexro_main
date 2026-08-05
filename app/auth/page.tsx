@@ -15,7 +15,7 @@ export default function AuthPage() {
   const isLogin = mode === "login";
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#05070d]">
+    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[var(--auth-bg)] theme-transition">
 
       {/* 🌌 Layer 1 - clusters (back) */}
       <div className="absolute inset-0 z-0">
@@ -28,7 +28,7 @@ export default function AuthPage() {
       </div>
 
       {/* 🌑 vignette */}
-      <div className="absolute inset-0 z-[2] bg-[radial-gradient(circle,transparent_40%,rgba(0,0,0,0.9))]" />
+      <div className="absolute inset-0 z-[2]" style={{ background: "radial-gradient(circle, transparent 40%, var(--vignette))" }} />
 
       {/* 💎 AUTH CARD */}
       <motion.div
@@ -36,7 +36,7 @@ export default function AuthPage() {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="relative z-10 w-[430px] p-6 rounded-2xl
-                   bg-white/[0.04] backdrop-blur-2xl
+                   bg-[var(--card-bg)] backdrop-blur-2xl
                    border border-cyan-400/10
                    shadow-[0_0_120px_rgba(0,180,255,0.18)]"
       >
@@ -45,14 +45,14 @@ export default function AuthPage() {
         <div className="flex justify-between mb-6 text-sm">
           <button
             onClick={() => setMode("login")}
-            className={isLogin ? "text-cyan-300" : "text-white/40"}
+            className={isLogin ? "text-cyan-300" : "text-[var(--text-primary)]/40"}
           >
             Login
           </button>
 
           <button
             onClick={() => setMode("signup")}
-            className={!isLogin ? "text-cyan-300" : "text-white/40"}
+            className={!isLogin ? "text-cyan-300" : "text-[var(--text-primary)]/40"}
           >
             Sign up
           </button>

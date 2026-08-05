@@ -38,25 +38,25 @@ export default function SwapTerminalPage() {
   };
 
   return (
-    <div className="space-y-8 font-mono text-slate-200 antialiased max-w-xl mx-auto pb-12">
+    <div className="space-y-8 font-mono text-[var(--text-body)] antialiased max-w-xl mx-auto pb-12">
       
       {/* 🌌 TITLE CORE */}
       <div className="text-center">
         <span className="text-[10px] text-cyan-400 tracking-[6px] uppercase block mb-1">Instant Liquidity Bridge</span>
-        <h1 className="text-2xl font-black text-white tracking-widest uppercase">QUANTUM ASSET SWAP</h1>
+        <h1 className="text-2xl font-black text-[var(--text-primary)] tracking-widest uppercase">QUANTUM ASSET SWAP</h1>
       </div>
 
       {/* 💎 MAIN SWAP CONTAINER (باکس شیشه‌ای بزرگ) */}
-      <div className="rounded-3xl bg-white/[0.02] border border-cyan-400/20 backdrop-blur-2xl p-6 relative overflow-hidden shadow-[0_0_60px_rgba(34,211,238,0.05)]">
+      <div className="rounded-3xl bg-[var(--card-bg)] border border-cyan-400/20 backdrop-blur-2xl p-6 relative overflow-hidden shadow-[0_0_60px_rgba(34,211,238,0.05)]">
         
         {/* هاله نورانی پشت کل باکس */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-cyan-500/5 blur-[80px] pointer-events-none" />
 
         {/* ۱. باکس مبدأ (FROM) */}
-        <div className="p-4 rounded-2xl bg-slate-950/60 border border-white/5 space-y-2">
-          <div className="flex justify-between items-center text-[10px] text-slate-500">
+        <div className="p-4 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border-muted)] space-y-2">
+          <div className="flex justify-between items-center text-[10px] text-[var(--text-muted)]">
             <span>DISPATCH FROM</span>
-            <span>Available: <strong className="text-slate-400">0.4521 BTC</strong></span>
+            <span>Available: <strong className="text-[var(--text-secondary)]">0.4521 BTC</strong></span>
           </div>
 
           <div className="flex justify-between items-center gap-4">
@@ -65,7 +65,7 @@ export default function SwapTerminalPage() {
               placeholder="0.00"
               value={fromAmount}
               onChange={(e) => handleFromAmountChange(e.target.value)}
-              className="bg-transparent text-xl font-bold text-white outline-none w-full placeholder-slate-800 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              className="bg-transparent text-xl font-bold text-[var(--text-primary)] outline-none w-full placeholder-[var(--text-muted)] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
             />
             
             <div className="flex items-center gap-2">
@@ -78,7 +78,7 @@ export default function SwapTerminalPage() {
               <select 
                 value={fromCoin} 
                 onChange={(e) => setFromCoin(e.target.value)}
-                className="bg-[#05070d] border border-white/10 rounded-lg p-2 text-xs font-bold text-white outline-none cursor-pointer"
+                className="bg-[var(--surface-input)] border border-[var(--card-border)] rounded-lg p-2 text-xs font-bold text-[var(--text-primary)] outline-none cursor-pointer"
               >
                 <option value="BTC">BTC</option>
                 <option value="ETH">ETH</option>
@@ -93,17 +93,17 @@ export default function SwapTerminalPage() {
         <div className="relative h-4 flex items-center justify-center z-10">
           <button 
             onClick={handleSwapDirection}
-            className="w-10 h-10 rounded-full bg-[#05070d] border border-cyan-400/30 flex items-center justify-center text-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.2)] hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] hover:scale-105 transition-all active:scale-95 duration-300"
+            className="w-10 h-10 rounded-full bg-[var(--surface-input)] border border-cyan-400/30 flex items-center justify-center text-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.2)] hover:border-cyan-400 hover:shadow-[0_0_30px_rgba(34,211,238,0.4)] hover:scale-105 transition-all active:scale-95 duration-300"
           >
             ⇅
           </button>
         </div>
 
         {/* ۲. باکس مقصد (TO) */}
-        <div className="p-4 rounded-2xl bg-slate-950/60 border border-white/5 space-y-2 mt-2">
-          <div className="flex justify-between items-center text-[10px] text-slate-500">
+        <div className="p-4 rounded-2xl bg-[var(--surface-elevated)] border border-[var(--border-muted)] space-y-2 mt-2">
+          <div className="flex justify-between items-center text-[10px] text-[var(--text-muted)]">
             <span>RECEIVE ESTIMATED</span>
-            <span>Rate: <strong className="text-slate-400">1 {fromCoin} ≈ {conversionRates[`${fromCoin}/${toCoin}`] || "..."} {toCoin}</strong></span>
+            <span>Rate: <strong className="text-[var(--text-secondary)]">1 {fromCoin} ≈ {conversionRates[`${fromCoin}/${toCoin}`] || "..."} {toCoin}</strong></span>
           </div>
 
           <div className="flex justify-between items-center gap-4">
@@ -112,13 +112,13 @@ export default function SwapTerminalPage() {
               placeholder="0.00"
               value={toAmount}
               readOnly
-              className="bg-transparent text-xl font-bold text-white outline-none w-full placeholder-slate-800"
+              className="bg-transparent text-xl font-bold text-[var(--text-primary)] outline-none w-full placeholder-[var(--text-muted)]"
             />
             
             <select 
               value={toCoin} 
               onChange={(e) => setToCoin(e.target.value)}
-              className="bg-[#05070d] border border-white/10 rounded-lg p-2 text-xs font-bold text-white outline-none cursor-pointer"
+              className="bg-[var(--surface-input)] border border-[var(--card-border)] rounded-lg p-2 text-xs font-bold text-[var(--text-primary)] outline-none cursor-pointer"
             >
               <option value="USDT">USDT</option>
               <option value="BTC">BTC</option>
@@ -130,7 +130,7 @@ export default function SwapTerminalPage() {
 
         {/* ۳. تنظیم درصد خطای معامله (Slippage Tolerance) */}
         <div className="mt-6 space-y-2">
-          <div className="flex justify-between items-center text-[10px] text-slate-500">
+          <div className="flex justify-between items-center text-[10px] text-[var(--text-muted)]">
             <span>SLIPPAGE TOLERANCE</span>
             <span className="text-cyan-400 font-bold">{slippage}%</span>
           </div>
@@ -142,7 +142,7 @@ export default function SwapTerminalPage() {
                 className={`py-1.5 rounded-lg text-[10px] font-bold border transition-all ${
                   slippage === val || (val === "Auto" && slippage === "0.5")
                     ? "bg-cyan-500/10 border-cyan-400/30 text-cyan-400"
-                    : "bg-transparent border-white/5 text-slate-500 hover:text-slate-300"
+                    : "bg-transparent border-[var(--border-muted)] text-[var(--text-muted)] hover:text-[var(--text-body)]"
                 }`}
               >
                 {val === "Auto" ? "Auto" : `${val}%`}
@@ -159,18 +159,18 @@ export default function SwapTerminalPage() {
       </div>
 
       {/* ۵. فیدبک اطلاعات تراکنش زیر باکس (Transaction Meta) */}
-      <div className="p-4 rounded-2xl bg-white/[0.01] border border-white/5 space-y-2 text-[10px] text-slate-500">
+      <div className="p-4 rounded-2xl bg-[var(--table-header)] border border-[var(--border-muted)] space-y-2 text-[10px] text-[var(--text-muted)]">
         <div className="flex justify-between">
           <span>Routing Protocol</span>
-          <span className="text-white">Nexora HyperLiquidity v2 (AMM)</span>
+          <span className="text-[var(--text-primary)]">Nexora HyperLiquidity v2 (AMM)</span>
         </div>
         <div className="flex justify-between">
           <span>Network Gas Fee</span>
-          <span className="text-emerald-400">~$0.45 <span className="text-slate-600">(0.0001 ETH)</span></span>
+          <span className="text-emerald-400">~$0.45 <span className="text-[var(--text-muted)]">(0.0001 ETH)</span></span>
         </div>
         <div className="flex justify-between">
           <span>Minimum Received</span>
-          <span className="text-white">{(parseFloat(toAmount) * 0.995 || 0).toFixed(4)} {toCoin}</span>
+          <span className="text-[var(--text-primary)]">{(parseFloat(toAmount) * 0.995 || 0).toFixed(4)} {toCoin}</span>
         </div>
       </div>
 

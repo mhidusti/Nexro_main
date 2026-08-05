@@ -12,7 +12,7 @@ export default function ScrollLine() {
   });
 
   return (
-    <div className="fixed right-6 md:right-10 top-[20%] h-[60vh] w-[2.5px] bg-white/5 rounded-full z-50 pointer-events-none hidden lg:block overflow-hidden">
+    <div className="fixed right-6 md:right-10 top-[20%] h-[60vh] w-[2.5px] bg-[var(--surface-glass)] rounded-full z-50 pointer-events-none hidden lg:block overflow-hidden">
       
       {/* Progress Bar - طیف رنگی از سایان به آبی کاربنی */}
       <motion.div

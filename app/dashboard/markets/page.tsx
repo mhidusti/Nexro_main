@@ -23,16 +23,16 @@ export default function MarketsPage() {
   );
 
   return (
-    <div className="space-y-8 font-mono text-slate-200">
+    <div className="space-y-8 font-mono text-[var(--text-body)]">
       
       {/* 🌌 CONTROLS BAR: سرچ شیشه‌ای */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#020a10]/60 via-[#03111c]/40 to-[#020a10]/60 backdrop-blur-xl border border-white/5 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 p-5 rounded-2xl bg-gradient-to-r from-[var(--bg-panel)] via-[var(--bg-secondary)] to-[var(--bg-panel)] backdrop-blur-xl border border-[var(--border-muted)] shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
         <div>
           <div className="text-[10px] text-cyan-400/80 uppercase tracking-[4px] flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee] animate-pulse" />
             Quantum Core Assets Network
           </div>
-          <h2 className="text-xl font-black text-white tracking-wider mt-1">CORE LEDGER GRID</h2>
+          <h2 className="text-xl font-black text-[var(--text-primary)] tracking-wider mt-1">CORE LEDGER GRID</h2>
         </div>
 
         <div className="relative w-full md:w-72">
@@ -41,7 +41,7 @@ export default function MarketsPage() {
             placeholder="[ SCAN VECTOR ASSET... ]"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full p-3 pl-4 text-xs rounded-xl bg-slate-950/60 border border-slate-900 text-cyan-400 outline-none focus:border-cyan-400/30 font-mono placeholder-slate-800 transition-all shadow-inner"
+            className="w-full p-3 pl-4 text-xs rounded-xl bg-[var(--surface-elevated)] border border-[var(--sidebar-border)] text-cyan-400 outline-none focus:border-cyan-400/30 font-mono placeholder-[var(--text-muted)] transition-all shadow-inner"
           />
           <div className="absolute right-3 top-3.5 w-1.5 h-1.5 rounded-full bg-cyan-400/40" />
         </div>
@@ -58,7 +58,7 @@ export default function MarketsPage() {
               className={`px-5 py-2.5 rounded-xl font-bold tracking-widest relative whitespace-nowrap transition-all border ${
                 isActive 
                   ? "bg-cyan-500/10 text-cyan-400 border-cyan-500/20 shadow-[0_0_20px_rgba(34,211,238,0.05)]" 
-                  : "bg-transparent text-slate-600 border-transparent hover:text-slate-400"
+                  : "bg-transparent text-[var(--text-muted)] border-transparent hover:text-[var(--text-secondary)]"
               }`}
             >
               {isActive && (
@@ -82,7 +82,7 @@ export default function MarketsPage() {
               onMouseEnter={() => setHoveredCard(index)}
               onMouseLeave={() => setHoveredCard(null)}
               whileHover={{ y: -6, scale: 1.01 }}
-              className="relative p-6 rounded-2xl bg-gradient-to-b from-white/[0.03] to-white/[0.01] border border-white/[0.04] backdrop-blur-xl flex flex-col justify-between h-[230px] cursor-pointer overflow-hidden group transition-all duration-500 shadow-2xl"
+              className="relative p-6 rounded-2xl bg-gradient-to-b from-[var(--card-bg)] to-[var(--table-header)] border border-[var(--border-muted)] backdrop-blur-xl flex flex-col justify-between h-[230px] cursor-pointer overflow-hidden group transition-all duration-500 shadow-2xl"
             >
               {/* هاله انفجار نوری کهکشانی در پشت کارت هنگام هاور */}
               <div className={`absolute -inset-px bg-gradient-to-b ${asset.glow} opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-0 rounded-2xl`} />
@@ -93,12 +93,12 @@ export default function MarketsPage() {
               {/* CARD TOP: نام ارز و آیکون هولوگرام */}
               <div className="flex justify-between items-start relative z-10">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center font-bold text-xs text-slate-400 group-hover:border-cyan-500/30 transition-all group-hover:shadow-[0_0_15px_rgba(34,211,238,0.1)]">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--surface-input)] border border-[var(--card-border)] flex items-center justify-center font-bold text-xs text-[var(--text-secondary)] group-hover:border-cyan-500/30 transition-all group-hover:shadow-[0_0_15px_rgba(34,211,238,0.1)]">
                     {asset.symbol.slice(0, 2)}
                   </div>
                   <div>
-                    <span className="font-black text-sm text-white tracking-wider block">{asset.symbol}/USDT</span>
-                    <span className="text-[10px] text-slate-500 tracking-wide font-normal">{asset.name}</span>
+                    <span className="font-black text-sm text-[var(--text-primary)] tracking-wider block">{asset.symbol}/USDT</span>
+                    <span className="text-[10px] text-[var(--text-muted)] tracking-wide font-normal">{asset.name}</span>
                   </div>
                 </div>
                 
@@ -134,16 +134,16 @@ export default function MarketsPage() {
               </div>
 
               {/* CARD BOTTOM: قیمت نهایی و دیتای ترمینال */}
-              <div className="flex justify-between items-end border-t border-white/[0.03] pt-3 relative z-10">
+              <div className="flex justify-between items-end border-t border-[var(--border-muted)] pt-3 relative z-10">
                 <div>
-                  <span className="text-[9px] text-slate-600 block uppercase tracking-wider">Index Price</span>
-                  <span className="text-base font-black text-white tracking-wide font-mono group-hover:text-cyan-300 transition-colors">
+                  <span className="text-[9px] text-[var(--text-muted)] block uppercase tracking-wider">Index Price</span>
+                  <span className="text-base font-black text-[var(--text-primary)] tracking-wide font-mono group-hover:text-cyan-300 transition-colors">
                     ${asset.price}
                   </span>
                 </div>
-                <div className="text-right font-mono text-[9px] text-slate-500 space-y-0.5">
-                  <div>V: <span className="text-slate-400">{asset.volume}</span></div>
-                  <div>C: <span className="text-slate-400">${asset.cap}</span></div>
+                <div className="text-right font-mono text-[9px] text-[var(--text-muted)] space-y-0.5">
+                  <div>V: <span className="text-[var(--text-secondary)]">{asset.volume}</span></div>
+                  <div>C: <span className="text-[var(--text-secondary)]">${asset.cap}</span></div>
                 </div>
               </div>
 
@@ -154,7 +154,7 @@ export default function MarketsPage() {
 
       {/* Empty State */}
       {filteredAssets.length === 0 && (
-        <div className="text-center py-12 rounded-2xl border border-dashed border-slate-900 text-slate-600 text-xs">
+        <div className="text-center py-12 rounded-2xl border border-dashed border-[var(--sidebar-border)] text-[var(--text-muted)] text-xs">
           [ SYSTEM ERROR: ZERO QUANTUM CORES ALIGNED TO ACTIVE SCANNER ]
         </div>
       )}

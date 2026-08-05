@@ -163,11 +163,11 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-screen w-full overflow-hidden bg-[#000204] select-none perspective-[1500px] z-20 transform-gpu will-change-transform"
+      className="relative h-screen w-full overflow-hidden bg-[var(--hero-bg)] select-none perspective-[1500px] z-20 transform-gpu will-change-transform theme-transition"
     >
       {/* BACKGROUND LAYER */}
       <div ref={bgRef} className="absolute inset-0 transform-gpu will-change-transform z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#010406] via-[#030d14] to-[#000204]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--hero-bg-from)] via-[var(--hero-bg-via)] to-[var(--hero-bg-to)]" />
         <div className="aurora-1 absolute top-[10%] left-[5%] w-[60vw] h-[60vw] rounded-full bg-cyan-500/10 blur-[130px] mix-blend-screen pointer-events-none transform-gpu" />
         <div className="aurora-2 absolute bottom-[5%] right-[5%] w-[50vw] h-[50vw] rounded-full bg-blue-600/10 blur-[140px] mix-blend-screen pointer-events-none transform-gpu" />
         
@@ -220,7 +220,7 @@ export default function Hero() {
       />
 
       {/* VIGNETTE */}
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_30%,rgba(0,2,4,0.9)_100%)] z-40" />
+      <div className="absolute inset-0 pointer-events-none z-40" style={{ background: "radial-gradient(circle at center, transparent 30%, var(--vignette) 100%)" }} />
 
       {/* NEXORA TEXT */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-10">
@@ -235,7 +235,7 @@ export default function Hero() {
       {/* CONTENT INTERFACE */}
       <div className="h-screen w-full flex flex-col md:flex-row items-center justify-between px-6 md:px-24 relative z-20 pt-20 md:pt-0">
         <div className="max-w-xl flex flex-col justify-center">
-          <h1 className="text-3xl md:text-7xl font-bold text-white leading-[1.2] flex flex-wrap tracking-tight">
+          <h1 className="text-3xl md:text-7xl font-bold text-[var(--text-primary)] leading-[1.2] flex flex-wrap tracking-tight">
             {wordsArray.map((word, i) => (
               <span
                 key={i}
@@ -247,7 +247,7 @@ export default function Hero() {
             ))}
           </h1>
 
-          <p ref={descRef} className="text-cyan-100/50 mt-4 text-xs md:text-lg max-w-md font-light leading-relaxed transform-gpu will-change-transform">
+          <p ref={descRef} className="text-[var(--text-secondary)] mt-4 text-xs md:text-lg max-w-md font-light leading-relaxed transform-gpu will-change-transform">
             Experience decentralization visualised through Apple-grade fluid interactions and real-time market depths.
           </p>
 
@@ -256,7 +256,7 @@ export default function Hero() {
               <span className="relative z-10">Connect Wallet</span>
               <span className="absolute inset-0 bg-white scale-x-0 group-hover:scale-x-100 transform origin-left transition-transform duration-500 ease-out" />
             </button>
-            <button className="px-5 py-3 rounded-full border border-white/10 text-white font-medium text-xs md:text-sm hover:bg-white/5 transition-all">
+            <button className="px-5 py-3 rounded-full border border-[var(--card-border)] text-[var(--text-primary)] font-medium text-xs md:text-sm hover:bg-[var(--surface-glass)] transition-all">
               Explore Assets
             </button>
           </div>
@@ -266,31 +266,31 @@ export default function Hero() {
         <div className="relative flex items-center justify-center min-h-[40vh] md:min-h-screen w-full md:w-1/2 mt-4 md:mt-0">
           <div ref={floatingAssetsRef} className="absolute inset-0 pointer-events-none z-30 opacity-0 hidden md:block transform-gpu">
             <div className="floating-coin-1 absolute top-[22%] left-[10%] bg-gradient-to-br from-amber-400 to-amber-600 w-14 h-14 rounded-full flex items-center justify-center shadow-[0_0_25px_rgba(245,158,11,0.45)] border border-amber-300/30 font-bold text-black text-xl transform-gpu">₿</div>
-            <div className="floating-coin-2 absolute top-[60%] left-[5%] bg-gradient-to-br from-indigo-400 to-purple-600 w-16 h-16 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(99,102,241,0.45)] border border-indigo-300/30 font-semibold text-white text-lg transform-gpu">♦</div>
-            <div className="floating-coin-3 absolute top-[40%] right-[5%] bg-gradient-to-br from-purple-400 via-fuchsia-500 to-emerald-400 w-12 h-12 rounded-full flex items-center justify-center shadow-[0_0_25px_rgba(217,70,239,0.4)] border border-fuchsia-300/20 text-xs font-black text-white transform-gpu">SOL</div>
+            <div className="floating-coin-2 absolute top-[60%] left-[5%] bg-gradient-to-br from-indigo-400 to-purple-600 w-16 h-16 rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(99,102,241,0.45)] border border-indigo-300/30 font-semibold text-[var(--text-primary)] text-lg transform-gpu">♦</div>
+            <div className="floating-coin-3 absolute top-[40%] right-[5%] bg-gradient-to-br from-purple-400 via-fuchsia-500 to-emerald-400 w-12 h-12 rounded-full flex items-center justify-center shadow-[0_0_25px_rgba(217,70,239,0.4)] border border-fuchsia-300/20 text-xs font-black text-[var(--text-primary)] transform-gpu">SOL</div>
           </div>
 
           <div ref={phoneRef} className="relative w-[240px] md:w-[320px] h-[490px] md:h-[650px] transform-gpu will-change-transform" style={{ transformStyle: "preserve-3d" }}>
             <div className="absolute inset-0 blur-[60px] opacity-30 bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 rounded-[60px] pointer-events-none transform-gpu" />
             <div className="relative w-full h-full rounded-[48px] md:rounded-[56px] p-[2px] bg-gradient-to-br from-white/25 via-cyan-400/20 to-black/80 backdrop-blur-md shadow-2xl overflow-hidden">
               <div ref={glintRef} className="absolute inset-0 w-[30%] h-full bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 opacity-0 pointer-events-none z-45 transform -translate-x-full will-change-transform" />
-              <div className="absolute inset-[6px] md:inset-[8px] rounded-[42px] md:rounded-[48px] bg-[#05090d] border border-white/[0.04] overflow-hidden">
+              <div className="absolute inset-[6px] md:inset-[8px] rounded-[42px] md:rounded-[48px] bg-[var(--phone-bg)] border border-[var(--border-muted)] overflow-hidden">
                 <div ref={reflectionRef} className="absolute inset-0 bg-gradient-to-br from-white/12 via-white/0 to-transparent opacity-60 pointer-events-none z-40 transform will-change-transform" />
                 
-                <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-[90px] h-[24px] rounded-full bg-[#000] border border-white/10 z-50 flex items-center justify-between px-3">
+                <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-[90px] h-[24px] rounded-full bg-[var(--phone-notch)] border border-[var(--card-border)] z-50 flex items-center justify-between px-3">
                   <div className="w-1.5 h-1.5 rounded-full bg-blue-500/40" />
-                  <div className="w-8 h-0.5 bg-white/20 rounded-full" />
+                  <div className="w-8 h-0.5 bg-[var(--surface-glass-hover)] rounded-full" />
                 </div>
 
                 <div className="h-full w-full pt-12 pb-5 px-4 flex flex-col justify-between text-left font-sans select-none">
                   <div>
                     <p className="text-[9px] uppercase tracking-wider text-cyan-400/60 font-bold">Total Balance</p>
-                    <h3 ref={balanceRef} className="text-xl font-bold text-white mt-0.5">$48,295.12</h3>
+                    <h3 ref={balanceRef} className="text-xl font-bold text-[var(--text-primary)] mt-0.5">$48,295.12</h3>
                   </div>
 
-                  <div className="my-2 p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.05]">
+                  <div className="my-2 p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-muted)]">
                     <div className="flex justify-between text-[10px] mb-1">
-                      <span className="text-white/60">Portfolio Yield</span>
+                      <span className="text-[var(--text-primary)]/60">Portfolio Yield</span>
                       <span ref={yieldRef} className="text-emerald-400 font-medium">+14.2%</span>
                     </div>
                     <svg viewBox="0 0 200 40" className="w-full h-10 stroke-cyan-400 fill-none stroke-2">
@@ -299,31 +299,31 @@ export default function Hero() {
                   </div>
 
                   <div className="flex-1 flex flex-col gap-1.5 overflow-hidden mt-1">
-                    <p className="text-[9px] text-white/40 uppercase tracking-widest font-semibold mb-0.5">Assets</p>
-                    <div className="flex justify-between items-center p-2 rounded-lg bg-white/[0.01] border border-white/[0.03]">
+                    <p className="text-[9px] text-[var(--text-primary)]/40 uppercase tracking-widest font-semibold mb-0.5">Assets</p>
+                    <div className="flex justify-between items-center p-2 rounded-lg bg-[var(--table-header)] border border-[var(--border-muted)]">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-md bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 font-bold text-[10px]">₿</div>
                         <div>
-                          <p className="text-[11px] font-semibold text-white">Bitcoin</p>
-                          <p className="text-[9px] text-white/40">0.54 BTC</p>
+                          <p className="text-[11px] font-semibold text-[var(--text-primary)]">Bitcoin</p>
+                          <p className="text-[9px] text-[var(--text-primary)]/40">0.54 BTC</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-[11px] font-medium text-white">$34,810</p>
+                        <p className="text-[11px] font-medium text-[var(--text-primary)]">$34,810</p>
                         <p className="text-[8px] text-emerald-400">+2.4%</p>
                       </div>
                     </div>
 
-                    <div className="flex justify-between items-center p-2 rounded-lg bg-white/[0.01] border border-white/[0.03]">
+                    <div className="flex justify-between items-center p-2 rounded-lg bg-[var(--table-header)] border border-[var(--border-muted)]">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-md bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-[10px]">♦</div>
                         <div>
-                          <p className="text-[11px] font-semibold text-white">Ethereum</p>
-                          <p className="text-[9px] text-white/40">3.82 ETH</p>
+                          <p className="text-[11px] font-semibold text-[var(--text-primary)]">Ethereum</p>
+                          <p className="text-[9px] text-[var(--text-primary)]/40">3.82 ETH</p>
                         </div>
                       </div>
                       <div className="text-right">
-                        <p className="text-[11px] font-medium text-white">$11,245</p>
+                        <p className="text-[11px] font-medium text-[var(--text-primary)]">$11,245</p>
                         <p className="text-[8px] text-rose-400">-0.8%</p>
                       </div>
                     </div>
@@ -334,7 +334,7 @@ export default function Hero() {
                   </div>
                 </div>
 
-                <div className="absolute bottom-1 w-20 h-0.5 bg-white/20 rounded-full left-1/2 -translate-x-1/2 z-50" />
+                <div className="absolute bottom-1 w-20 h-0.5 bg-[var(--surface-glass-hover)] rounded-full left-1/2 -translate-x-1/2 z-50" />
               </div>
             </div>
           </div>
