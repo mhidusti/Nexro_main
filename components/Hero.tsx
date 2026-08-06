@@ -33,7 +33,8 @@ export default function Hero() {
   const balanceRef = useRef<HTMLHeadingElement>(null);
   const yieldRef = useRef<HTMLSpanElement>(null);
 
-  const title = "The future of immersive devices";
+  // تغییر تیتر اصلی برای معرفی پلتفرم NEXORA
+  const title = "Next Gen Decentralized Ecosystem";
   const wordsArray = title.split(" ");
 
   useEffect(() => {
@@ -120,14 +121,13 @@ export default function Hero() {
     tl.fromTo(floatingAssetsRef.current, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 1 }, 1);
     tl.to(glintRef.current, { x: "120%", duration: 1, ease: "power2.inOut" }, 1);
 
-    // 💥 لایه سوم و نهایی (خروج کامل و حل مشکل غیب شدن برای باز شدن راه کارت‌ها)
+    // لایه سوم و نهایی
     tl.to(phoneRef.current, { scale: isMobile ? 2.2 : 2.7, opacity: 0, ease: "power2.in", duration: 1 }, 2);
     tl.to(floatingAssetsRef.current, { scale: 1.4, opacity: 0, duration: 1 }, 2);
     tl.to(bgTextRef.current, { scale: 0.6, opacity: 0, letterSpacing: "50px", duration: 1, ease: "power2.in" }, 2);
     tl.to(gridRef.current, { opacity: 0, duration: 0.5 }, 2);
     tl.to(bgRef.current, { scale: 1.1, opacity: 0, duration: 1 }, 2);
     
-    // حل تداخل لایه‌ها با محو کردن کامل و از بین بردن زیک ایندکس کانتینر اصلی هیرو
     tl.to(sectionRef.current, { 
       opacity: 0, 
       visibility: "hidden", 
@@ -247,8 +247,9 @@ export default function Hero() {
             ))}
           </h1>
 
+          {/* توضیحات به‌روزرسانی‌شده معرفی Nexora */}
           <p ref={descRef} className="text-[var(--text-secondary)] mt-4 text-xs md:text-lg max-w-md font-light leading-relaxed transform-gpu will-change-transform">
-            Experience decentralization visualised through Apple-grade fluid interactions and real-time market depths.
+            Nexora is your gateway to seamless Web3 asset management, high-yield swap protocol, and real-time decentralized market depth.
           </p>
 
           <div ref={ctaRef} className="mt-6 flex gap-3 items-center opacity-0 transform-gpu">
@@ -257,7 +258,7 @@ export default function Hero() {
               <span className="absolute inset-0 bg-white scale-x-0 group-hover:scale-x-100 transform origin-left transition-transform duration-500 ease-out" />
             </button>
             <button className="px-5 py-3 rounded-full border border-[var(--card-border)] text-[var(--text-primary)] font-medium text-xs md:text-sm hover:bg-[var(--surface-glass)] transition-all">
-              Explore Assets
+              Explore Market
             </button>
           </div>
         </div>
@@ -284,13 +285,13 @@ export default function Hero() {
 
                 <div className="h-full w-full pt-12 pb-5 px-4 flex flex-col justify-between text-left font-sans select-none">
                   <div>
-                    <p className="text-[9px] uppercase tracking-wider text-cyan-400/60 font-bold">Total Balance</p>
+                    <p className="text-[9px] uppercase tracking-wider text-cyan-400/60 font-bold">Total Portfolio</p>
                     <h3 ref={balanceRef} className="text-xl font-bold text-[var(--text-primary)] mt-0.5">$48,295.12</h3>
                   </div>
 
                   <div className="my-2 p-2.5 rounded-xl bg-[var(--card-bg)] border border-[var(--border-muted)]">
                     <div className="flex justify-between text-[10px] mb-1">
-                      <span className="text-[var(--text-primary)]/60">Portfolio Yield</span>
+                      <span className="text-[var(--text-primary)]/60">APY Yield Rate</span>
                       <span ref={yieldRef} className="text-emerald-400 font-medium">+14.2%</span>
                     </div>
                     <svg viewBox="0 0 200 40" className="w-full h-10 stroke-cyan-400 fill-none stroke-2">
@@ -299,7 +300,7 @@ export default function Hero() {
                   </div>
 
                   <div className="flex-1 flex flex-col gap-1.5 overflow-hidden mt-1">
-                    <p className="text-[9px] text-[var(--text-primary)]/40 uppercase tracking-widest font-semibold mb-0.5">Assets</p>
+                    <p className="text-[9px] text-[var(--text-primary)]/40 uppercase tracking-widest font-semibold mb-0.5">Top Assets</p>
                     <div className="flex justify-between items-center p-2 rounded-lg bg-[var(--table-header)] border border-[var(--border-muted)]">
                       <div className="flex items-center gap-2">
                         <div className="w-6 h-6 rounded-md bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500 font-bold text-[10px]">₿</div>
@@ -343,7 +344,7 @@ export default function Hero() {
 
       {/* SCROLL INDICATOR */}
       <div ref={scrollIndicatorRef} className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 z-40 opacity-0 pointer-events-none transform-gpu">
-        <span className="text-[9px] tracking-[3px] uppercase font-semibold text-cyan-400/50">Scroll to Immerse</span>
+        <span className="text-[9px] tracking-[3px] uppercase font-semibold text-cyan-400/50">Scroll to Explore</span>
         <div className="w-[16px] h-[26px] rounded-full border border-cyan-400/30 flex justify-center p-0.5">
           <div className="w-0.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" />
         </div>

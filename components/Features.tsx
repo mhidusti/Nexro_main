@@ -25,14 +25,26 @@ const Icons = {
 
 // ---------- DATA ----------
 const SMALL_FEATURES = [
-  { t: "AI Activation", d: "Neural adaptive rewriting system built for deep transformation.", i: <Icons.ai /> },
-  { t: "Voice Engine", d: "Ultra-low latency speech interface with advanced emotional nuance.", i: <Icons.voice /> },
-  { t: "Identity Tracking", d: "Continuous behavioral pattern analysis and architectural alignment.", i: <Icons.track /> },
+  { 
+    t: "Neural Processing", 
+    d: "Deep adaptive rewriting and data analysis built on continuous neural learning.", 
+    i: <Icons.ai /> 
+  },
+  { 
+    t: "Voice Engine", 
+    d: "Ultra-low latency speech interface with advanced emotional and tonal nuance.", 
+    i: <Icons.voice /> 
+  },
+  { 
+    t: "Behavioral Tracking", 
+    d: "Continuous pattern analysis and real-time structural alignment with user intent.", 
+    i: <Icons.track /> 
+  },
 ];
 
 const UNIFIED_EASE = [0.16, 1, 0.3, 1];
 
-// ---------- CRYPTO CHART ----------
+// ---------- METRIC CHART ----------
 function CryptoChart() {
   const [btcPrice, setBtcPrice] = useState(94250.80);
   const [priceChange, setPriceChange] = useState(3.45);
@@ -54,7 +66,7 @@ function CryptoChart() {
         <div>
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-            <span className="text-xs font-mono text-[var(--text-secondary)] tracking-[0.125em]">BTC / USDT</span>
+            <span className="text-xs font-mono text-[var(--text-secondary)] tracking-[0.125em]">COMPUTE_THROUGHPUT</span>
           </div>
           <h4 className="text-2xl font-mono font-semibold text-[var(--text-primary)] mt-1 tracking-tight">
             ${btcPrice.toLocaleString("en-US", { minimumFractionDigits: 2 })}
@@ -146,7 +158,7 @@ function GalaxyField() {
   );
 }
 
-// ---------- FEATURE CARD (Sweep مورب + ذوزنقه‌ای) ----------
+// ---------- FEATURE CARD ----------
 function FeatureCard({ item, index }: any) {
   return (
     <motion.div
@@ -157,7 +169,6 @@ function FeatureCard({ item, index }: any) {
       whileHover={{ y: -8 }}
       className="group relative h-full p-8 md:p-10 rounded-3xl overflow-hidden cursor-pointer border border-[var(--card-border)] bg-[var(--card-bg-solid)] backdrop-blur-xl hover:border-[var(--card-border)]"
     >
-      {/* Sweep Border مورب (تغییر یافته به گرادیانت آبی امپرسیو) */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none overflow-hidden">
         <div 
           className="absolute -inset-1 bg-gradient-to-br from-transparent via-[#44d1fe] via-50% to-transparent -skew-x-[25deg] scale-x-0 group-hover:scale-x-150 transition-transform duration-700 origin-left"
@@ -166,7 +177,6 @@ function FeatureCard({ item, index }: any) {
       </div>
 
       <div className="relative z-10 flex flex-col h-full">
-        {/* هاور آیکون اکنون به رنگ آبی روشنِ کریستالی تغییر می‌کند */}
         <div className="text-[#44d1fe] mb-8 text-4xl transition-all duration-500 group-hover:scale-110 group-hover:text-[#9fe5ff]">
           {item.i}
         </div>
@@ -179,11 +189,9 @@ function FeatureCard({ item, index }: any) {
           {item.d}
         </p>
 
-        {/* خط پایانی کارت‌ها اکنون هارمونی کاملا آبی دارد */}
         <div className="mt-8 h-px w-12 bg-[var(--surface-glass-hover)] group-hover:bg-[#44d1fe] transition-all duration-500" />
       </div>
 
-      {/* Extra Shine */}
       <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none" />
     </motion.div>
   );
@@ -199,12 +207,12 @@ export default function Features() {
     <section ref={container} className="relative min-h-screen overflow-hidden bg-[var(--hero-bg)] text-[var(--text-primary)] px-6 py-32 md:py-40 flex flex-col justify-center theme-transition">
       <motion.div style={{ y: bgY }} className="absolute inset-0 z-0">
         <GalaxyField />
-        {/* لایه شیشه‌ای پس‌زمینه اصلاح شد به طیف نچرال آبی نئون */}
         <div className="absolute w-[160%] h-[520px] rotate-[6deg] -left-[30%] bottom-[12%] pointer-events-none z-10"
              style={{ background: "linear-gradient(135deg, rgba(68, 209, 254, 0.025), rgba(59, 130, 246, 0.008))", backdropFilter: "blur(50px)" }} />
       </motion.div>
 
-<div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,rgba(125,211,252,0.15)_100%)] pointer-events-none z-20" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_45%,rgba(125,211,252,0.15)_100%)] pointer-events-none z-20" />
+      
       {/* Header */}
       <div className="text-center mb-20 md:mb-28 relative z-30">
         <span className="font-mono text-[10px] tracking-[0.4em] text-[var(--text-muted)] uppercase">NEURAL_CORE_v2.1</span>
@@ -219,19 +227,18 @@ export default function Features() {
           <FeatureCard key={i} item={item} index={i} />
         ))}
 
-        {/* HERO CARD WITH SWEEP ANIMATION */}
+        {/* HERO CARD */}
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: UNIFIED_EASE, delay: 0.3 }}
           className="md:col-span-3 mt-6 p-10 md:p-16 rounded-3xl border border-[var(--border-muted)] backdrop-blur-3xl flex flex-col md:flex-row gap-12 md:gap-16 items-center justify-between relative overflow-hidden group"
-style={{
-  background: "linear-gradient(145deg, var(--card-bg-solid), var(--bg-panel))",
-  boxShadow: "0 40px 80px -20px rgba(14,165,233,0.18)",
-}}
+          style={{
+            background: "linear-gradient(145deg, var(--card-bg-solid), var(--bg-panel))",
+            boxShadow: "0 40px 80px -20px rgba(14,165,233,0.18)",
+          }}
         >
-          {/* Sweep Border برای کارت هیرو بزرگ (تغییر یافته به تم آبی لوکس و مدرن) */}
           <div className="absolute inset-0 opacity-0 group-hover:opacity-100 pointer-events-none overflow-hidden">
             <div 
               className="absolute -inset-2 bg-gradient-to-r from-transparent via-[#44d1fe] to-transparent -skew-x-12 scale-x-0 group-hover:scale-x-[2] transition-transform duration-[1500ms] ease-in-out"
