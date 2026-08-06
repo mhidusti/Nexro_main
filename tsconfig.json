@@ -14,7 +14,8 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
 
-    /* 🚀 اضافه کن اینو */
+    "ignoreDeprecations": "6.0",
+
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"]
